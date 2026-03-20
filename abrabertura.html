@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Talento Natural Leonardo da Vinci</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        :root { --radius: 8px; --radius-sm: 5px; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; border: none; }
+
+        html, body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000000;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.82rem;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .main-container {
+            background-color: #000000;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── HERO ──────────────────────────────────── */
+        .hero {
+            background: #000000;
+            border-bottom: 1px solid #1e3a5f;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 130px;
+            flex: 0 0 auto;
+        }
+        .hero-logo {
+            position: absolute;
+            left: 28px;
+            height: 90px;
+            width: auto;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 8px rgba(245,158,11,.3));
+        }
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+            align-items: center;
+        }
+        .hero-titulo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -.4px;
+            line-height: 1.15;
+            background: linear-gradient(90deg, #ffffff 0%, #93c5fd 55%, #7dd3fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitulo {
+            font-size: 0.65rem;
+            color: #94a3b8;
+            font-weight: 400;
+            letter-spacing: .2px;
+            line-height: 1.55;
+            max-width: 480px;
+        }
+
+        /* ── GRID 3 COLUNAS ───────────────────────── */
+        .corpo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            padding: 8px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        /* ── SECTION BOX ─────────────────────────── */
+        .section-box {
+            background-color: #000000;
+            border: 1px solid #1e3a5f;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            gap: 5px;
+            padding: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.6);
+        }
+
+        /* ── BLOCO ────────────────────────────────── */
+        .bloco {
+            background-color: #dbeafe;
+            border: 1px solid #93c5fd;
+            border-radius: 7px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 0;
+        }
+        .bloco.flex1 { flex: 1; overflow: hidden; }
+
+        /* ── TÍTULO DE BLOCO ─────────────────────── */
+        .bloco-titulo {
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: #1e40af;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #93c5fd;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 0 0 auto;
+        }
+        .bloco-titulo::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 11px;
+            background: #3b82f6;
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+        .bloco-titulo i { color: #2563eb; font-size: 0.65rem; }
+
+        /* ── TEXTO ───────────────────────────────── */
+        .info-text {
+            font-size: 0.68rem;
+            color: #334155;
+            line-height: 1.45;
+            text-align: justify;
+        }
+        .info-text strong { color: #1d4ed8; font-weight: 600; }
+        .info-text h3 {
+            font-size: 0.68rem;
+            color: #1e40af;
+            font-weight: 700;
+            margin-bottom: 2px;
+            margin-top: 5px;
+        }
+        .info-text h3:first-child { margin-top: 0; }
+
+        /* ── SCROLL INTERNO ──────────────────────── */
+        .inner-scroll {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            scrollbar-width: thin;
+            scrollbar-color: #93c5fd transparent;
+        }
+        .inner-scroll::-webkit-scrollbar { width: 4px; }
+        .inner-scroll::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 4px; }
+
+        /* ── TABELAS ─────────────────────────────── */
+        .table-scroll {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid #93c5fd;
+            scrollbar-width: thin;
+            scrollbar-color: #93c5fd transparent;
+        }
+        .table-scroll::-webkit-scrollbar { width: 4px; }
+        .table-scroll::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 4px; }
+
+        .std-table { width: 100%; font-size: 0.69rem; border-collapse: collapse; }
+        .std-table thead { position: sticky; top: 0; z-index: 2; }
+        .std-table thead tr { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); }
+        .std-table th {
+            padding: 5px 6px;
+            color: #7dd3fc;
+            font-weight: 600;
+            font-size: 0.63rem;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            border-bottom: 1px solid rgba(59,130,246,.3);
+            text-align: left;
+        }
+        .std-table td {
+            padding: 4px 6px;
+            color: #1e293b;
+            background-color: #ffffff;
+            border-bottom: 1px solid #bfdbfe;
+        }
+        .std-table tbody tr:hover td { background-color: #eff6ff; }
+        .std-table tbody tr:last-child td { border-bottom: none; }
+        .highlight  { font-weight: 700; color: #1e40af; }
+        .top-val    { font-weight: 800; color: #dc2626; background-color: #fee2e2 !important; }
+        .sec-val    { font-weight: 700; color: #7c3aed; background-color: #ede9fe !important; }
+        .ter-val    { font-weight: 700; color: #0369a1; background-color: #e0f2fe !important; }
+        .zero-val   { color: #94a3b8; font-style: italic; }
+
+        /* ── ELEMENTOS MTC ───────────────────────── */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+        .element-card {
+            background: linear-gradient(135deg, #1d4ed8, #2563eb);
+            color: white;
+            padding: 7px 4px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.68rem;
+        }
+        .element-card.dominant  { background: linear-gradient(135deg, #374151, #6b7280); } /* Metal — cinza aço */
+        .element-card.secondary { background: linear-gradient(135deg, #78350f, #d97706); } /* Terra — âmbar */
+        .element-card.low       { background: linear-gradient(135deg, #7f1d1d, #b91c1c); } /* Fogo baixo */
+        .element-card.yang-dom  { background: linear-gradient(135deg, #92400e, #f59e0b); } /* Yang dominante */
+        .element-card.yin-low   { background: linear-gradient(135deg, #1e1b4b, #4338ca); } /* Yin baixo */
+        .element-value {
+            font-size: 1.15em;
+            margin-top: 2px;
+            color: #fcd34d;
+        }
+
+        /* ── CHART ───────────────────────────────── */
+        .chart-wrap {
+            flex: 0 0 200px;
+            height: 200px;
+            position: relative;
+        }
+
+        /* ── BADGE COMPATIBILIDADE ───────────────── */
+        .compat-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: linear-gradient(135deg, #0f172a, #1e3a5f);
+            color: #fcd34d;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 20px;
+            border: 1px solid #3b82f6;
+            letter-spacing: .3px;
+            margin-top: 4px;
+            align-self: flex-start;
+        }
+        .compat-badge i { color: #60a5fa; font-size: 0.65rem; }
+
+        /* ── RESPONSIVE ──────────────────────────── */
+        @media (max-width: 767px) {
+            .corpo-grid       { grid-template-columns: 1fr; overflow-y: auto; }
+            .main-container   { height: auto; }
+            html, body        { overflow-y: auto; height: auto; }
+            .hero             { min-height: auto; padding: 12px 16px; }
+            .hero-logo        { position: absolute; left: 10px; height: 44px; }
+            .hero-titulo      { font-size: 1.1rem; }
+            .hero-subtitulo   { font-size: 0.6rem; max-width: 250px; }
+            .elements-grid    { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="main-container"> 
+    <div class="hero">
+        <img src="/static/js/logo.png" class="hero-logo" alt="Logo">
+        <div class="hero-text">
+            <div class="hero-titulo">Atlas de Inteligências<br>da Humanidade</div>
+            <div class="hero-subtitulo">Talentos, Saúde e Potenciais segundo Estatísticas Milenares</div>
+        </div>
+    </div>
+    <main class="corpo-grid">
+        <section class="section-box">
+            <div class="bloco">
+                <div class="bloco-titulo"><i class="fas fa-user"></i> Sobre Leonardo da Vinci</div>
+                <p class="info-text">Leonardo da Vinci (1452–1519) é o arquétipo histórico do polímata renascentista: pintor, escultor, arquiteto, engenheiro, anatomista e inventor. Seu traço constitutivo é a <strong>Inovação (31)</strong> — talento dominante do Perfil #47 — expressa na geração contínua de soluções inéditas em domínios distintos, sustentada por <strong>Equilíbrio (28)</strong>, que confere a precisão observacional de suas dissecções anatômicas e composições pictóricas. A <strong>Percepção (17)</strong> fundamenta a acuidade sensorial extraordinária que distingue sua obra visual e científica. Yang elevado (71) explica o ritmo produtivo incomum. O perfil corresponde com alta fidelidade à trajetória histórica documentada.</p>
+            </div>
+
+            <!-- TABELA TALENTOS -->
+            <div class="bloco flex1" style="display:flex;flex-direction:column;">
+                <div class="bloco-titulo"><i class="fas fa-table"></i> Talentos, Regiões e Valores</div>
+                <div class="table-scroll">
+                    <table class="std-table">
+                        <thead>
+                            <tr><th>#</th><th>Talento</th><th>Região Corporal</th><th>Val</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>Iniciativa</td><td>Cabeça, cérebro, rosto, olhos, visão</td><td class="highlight">11</td></tr>
+                            <tr><td>2</td><td>Prudência</td><td>Pescoço, garganta, paladar, cordas vocais, intestino grosso</td><td>3</td></tr>
+                            <tr><td>3</td><td>Versatilidade</td><td>Ombros, braços, mãos, nervos, pulmão, respiração, olfato, brônquios</td><td class="zero-val">0</td></tr>
+                            <tr><td>4</td><td>Sensibilidade</td><td>Peito, seios, digestão, estômago, linfático</td><td class="highlight">9</td></tr>
+                            <tr><td>5</td><td>Nobreza</td><td>Circulação, vasos, coração, mente, costas, coluna vertebral</td><td>1</td></tr>
+                            <tr><td>6</td><td>Analítica</td><td>Intestino delgado, digestão, abdômen</td><td class="zero-val">0</td></tr>
+                            <tr><td>7</td><td>Equilíbrio</td><td>Rins, audição, ouvidos, equilíbrio, lombar, pele, quadril</td><td class="sec-val">28</td></tr>
+                            <tr><td>8</td><td>Percepção</td><td>Genitais, bexiga, reto, gônadas</td><td class="ter-val">17</td></tr>
+                            <tr><td>9</td><td>Otimismo</td><td>Fígado, vesícula, coxas, quadril, visão, nervos</td><td class="zero-val">0</td></tr>
+                            <tr><td>10</td><td>Disciplina</td><td>Endócrino, ossos, sangue, dentes, joelhos, pele</td><td class="zero-val">0</td></tr>
+                            <tr><td>11</td><td>Inovação</td><td>Nervos, traqueia, pernas, circulação, respiração</td><td class="top-val">31</td></tr>
+                            <tr><td>12</td><td>Empatia</td><td>Rins, bexiga, pés, linfático, audição</td><td class="zero-val">0</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ELEMENTOS MTC -->
+            <div class="bloco">
+                <div class="bloco-titulo"><i class="fas fa-yin-yang"></i> Elementos — Medicina Tradicional Chinesa</div>
+                <div class="elements-grid">
+                    <div class="element-card low">    <div>Fogo</div>  <div class="element-value">12</div></div>
+                    <div class="element-card dominant"><div>Metal</div>  <div class="element-value">32</div></div>
+                    <div class="element-card secondary"><div>Terra</div> <div class="element-value">23</div></div>
+                    <div class="element-card">          <div>Madeira</div><div class="element-value">19</div></div>
+                    <div class="element-card">          <div>Água</div>  <div class="element-value">14</div></div>
+                    <div class="element-card yang-dom"> <div>Yang</div>  <div class="element-value">71</div></div>
+                    <div class="element-card yin-low">  <div>Yin</div>   <div class="element-value">29</div></div>
+                    <div class="element-card" style="background:linear-gradient(135deg,#0e7490,#0284c7);">
+                        <div>Qi</div><div class="element-value">145</div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ═══ COLUNA 2 ═══ -->
+        <section class="section-box">
+
+            <div class="bloco flex1" style="display:flex;flex-direction:column;">
+                <div class="bloco-titulo"><i class="fas fa-brain"></i> Análise Constitucional</div>
+                <div class="inner-scroll">
+
+                    <div class="info-text">
+                        <h3>Perfil</h3>
+                        <p>O vetor de talentos é liderado por <strong>Inovação (31)</strong> e <strong>Equilíbrio (28)</strong>, que juntos representam 59% da energia total disponível. Esse arranjo configura uma constituição orientada à geração contínua de soluções originais — Inovação como força motriz —, calibrada pela capacidade de perceber e integrar proporções, ritmos e padrões com exatidão — Equilíbrio como estrutura. <strong>Percepção (17)</strong> adiciona acuidade sensorial refinada, e <strong>Iniciativa (11)</strong> garante o impulso de traduzir ideias em ação concreta. Os talentos de Versatilidade, Analítica, Otimismo, Disciplina e Empatia com valor zero indicam ausência de fluxo espontâneo nessas dimensões, exigindo esforço deliberado ou suporte externo. <strong>Metal (32)</strong> dominante reforça rigor, clareza estrutural e precisão técnica; <strong>Yang (71)</strong> amplamente superior ao Yin (29) sinaliza modo operacional de alta ativação e tendência à ação contínua.</p>
+                    </div>
+
+                    <div class="info-text">
+                        <h3>Profissão</h3>
+                        <p>O perfil direciona naturalmente para criação artística com base técnica rigorosa, engenharia inventiva, observação científica detalhada e arquitetura de formas e sistemas. A combinação de <strong>Inovação (31)</strong> com <strong>Equilíbrio (28)</strong> é estruturalmente singular: produz profissionais que concebem soluções inéditas e simultaneamente as submetem a critérios de proporção e harmonia estrutural — característica central de pintores científicos, arquitetos-engenheiros e inventores de fronteira. Sensibilidade (9) amplifica a percepção estética aplicada.</p>
+                    </div>
+
+                    <div class="info-text">
+                        <h3>Foco</h3>
+                        <p><strong>Inovação (31)</strong> direciona o Qi preferencialmente para os nervos periféricos, circulação sistêmica e respiração (pos. 11), concentrando energia no processamento e geração de novidades. <strong>Equilíbrio (28)</strong> aplica a energia nos rins, audição e sistema vestibular (pos. 7), conferindo estabilidade perceptual profunda. O foco primário é, portanto, externo e criativo — orientado a produção e transformação — com âncora interna nos sistemas de equilíbrio e sensorialidade auditiva e proprioceptiva. Os domínios com valor zero (Analítica, Otimismo, Disciplina) não recebem fluxo espontâneo de Qi e representam pontos cegos constitucionais.</p>
+                    </div>
+
+                    <div class="info-text">
+                        <h3>Intensidade</h3>
+                        <p>Qi total de <strong>145</strong>, posicionado a <strong>+3,0 desvios padrão</strong> acima da média populacional (μ=100, σ=15). <strong>Yang (71)</strong> dominante sobre Yin (29) — razão de 2,45:1 — indica ritmo de alta ativação e baixa capacidade de desaceleração voluntária, com risco de esgotamento por demanda energética contínua sem recarga Yin proporcional. A concentração de 59% dos talentos em apenas duas posições (Inovação + Equilíbrio) cria ciclos de hiperfoco intenso nesses domínios com indiferença funcional aos demais.</p>
+                    </div>
+
+                    <div class="info-text">
+                        <h3>Alimentos</h3>
+                        <p>Priorizar alimentos <strong>brancos e picantes moderados</strong> (alho, pera, nabo, amêndoa, avelã — <strong>Metal</strong> dominante); <strong>amarelos e adocicados</strong> (abóbora, batata-doce, arroz integral, mel cru — <strong>Terra</strong> secundária, suporte digestivo). Para compensar <strong>Fogo (12)</strong> deficiente: alimentos vermelhos e amargos moderados (beterraba, cacau, framboesa). Para equilibrar o <strong>Yang excessivo (71)</strong>: alimentos frescos e úmidos (pepino, aloe vera, tofu, melancia) que nutrem o Yin. Reduzir carnes gordurosas, álcool, fritos e condimentos picantes excessivos que agravem o calor interno Yang.</p>
+                    </div>
+
+                    <div class="info-text">
+                        <h3>Atitudes</h3>
+                        <p>Estabelecer rotinas de recarga Yin: sono regular e profundo, meditação estática, banhos de imersão e contato deliberado com silêncio. Programar intervalos entre ciclos criativos intensos para prevenir esgotamento pelo desequilíbrio Yang-Yin. Cultivar práticas que ativem o <strong>Fogo (12)</strong> deficiente: expressão emocional genuína, rituais de conexão interpessoal e práticas de alegria não produtiva. Utilizar o <strong>Equilíbrio (28)</strong> como âncora regulatória: música, tai chi, ioga ou qualquer prática que integre proporção, ritmo e presença corporal.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CHART QI -->
+            <div class="bloco" style="display:flex;flex-direction:column;">
+                <div class="bloco-titulo"><i class="fas fa-chart-line"></i> Curva de Qi — Distribuição Padrão Normal</div>
+                <div class="chart-wrap">
+                    <canvas id="crtchart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ═══ COLUNA 3 ═══ -->
+        <section class="section-box">
+
+            <!-- SAÚDE -->
+            <div class="bloco">
+                <div class="bloco-titulo"><i class="fas fa-heartbeat"></i> Avaliação de Saúde — Tendências e Vulnerabilidades</div>
+                <div class="inner-scroll" style="max-height:178px;">
+
+                    <div class="info-text">
+                        <h3>Sistema Renal e Auditivo (Equilíbrio 28 · Água 14 — Rins / Ouvidos / Lombar)</h3>
+                        <p>O maior carregamento de energia corporal concentra-se na região dos rins, ouvidos e lombar (pos. 7 — Equilíbrio: 28), enquanto o elemento <strong>Água (14)</strong> permanece relativamente baixo frente à demanda. Esse desequilíbrio indica tendência à sobrecarga renal funcional, fadiga lombar crônica em períodos de alta ativação Yang, hipersensibilidade auditiva e, em fases de maior estresse, tinido ou alterações do equilíbrio vestibular. O Yang elevado (71) agrava o consumo de Yin renal ao longo do tempo.</p>
+                    </div>
+
+                    <div class="info-text">
+                        <h3>Sistema Nervoso e Circulatório (Inovação 31 · Metal 32 — Nervos / Traqueia / Circulação)</h3>
+                        <p><strong>Inovação (31)</strong> — talento dominante — concentra o maior volume de Qi nos nervos periféricos, traqueia e circulação sistêmica (pos. 11). Metal (32) dominante com Fogo (12) baixo configura tensão nervosa crônica de baixa intensidade, tendência a contraturas musculares periféricas, irregularidades circulatórias em membros inferiores e sensibilidade traqueal e brônquica nos picos de ativação Yang excessiva.</p>
+                    </div>
+
+                    <div class="info-text">
+                        <h3>Desequilíbrio Yang-Yin (Yang 71 · Yin 29 · Fogo 12)</h3>
+                        <p>A razão Yang/Yin de 2,45:1 é a vulnerabilidade sistêmica central do perfil: sinaliza tendência a calor interno, inflamações funcionais recorrentes, pressão arterial limítrofe em fases de sobrecarga cognitiva, insônia de início tardio e ressecamento de mucosas. O <strong>Fogo (12)</strong> reduzido impede a regulação emocional espontânea, aumentando a reatividade ao estresse e a fadiga motivacional em projetos de longa duração.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ACUPUNTURA -->
+            <div class="bloco">
+                <div class="bloco-titulo"><i class="fas fa-spa"></i> Acupuntura Constitucional — Pontos Shu Recomendados</div>
+                <div class="inner-scroll" style="max-height:150px;">
+                    <div class="info-text">
+                        <h3>Taixi R3 — Rim (Equilíbrio dominante · Água deficiente)</h3>
+                        <p><strong>Localização:</strong> Face interna do tornozelo, depressão entre o maléolo medial e o tendão calcâneo. Tonifica o Yin e o Qi do Rim, nutre a medula óssea, trata fadiga lombar crônica, tinido auditivo, distúrbios do equilíbrio vestibular e reforça a reserva Yin frente ao Yang excessivo.</p>
+                    </div>
+                    <div class="info-text">
+                        <h3>Taiyuan P9 — Pulmão (Metal dominante · Inovação/Nervos)</h3>
+                        <p><strong>Localização:</strong> Face anterolateral do punho, na dobra do pulso, medial à artéria radial. Tonifica o Qi do Pulmão e do Metal, regula a circulação periférica, trata tensão nervosa crônica, sensibilidade traqueal, irregularidades circulatórias nos membros e fortalece a clareza mental estrutural característica do Metal.</p>
+                    </div>
+                    <div class="info-text">
+                        <h3>Neiguan PC6 — Pericárdio (Yang excessivo · Fogo deficiente)</h3>
+                        <p><strong>Localização:</strong> Face anterior do antebraço, 2 cun acima da dobra do punho, entre os tendões dos flexores. Regula o Coração e a circulação, acalma o Yang excessivo, trata insônia de início tardio, calor interno, labilidade pressórica funcional e fortalece o Fogo deficiente, promovendo regulação emocional e motivação sustentada.</p>
+                    </div>
+                </div>
+            </div> 
+
+            <div class="bloco">
+                <div class="bloco-titulo"><i class="fas fa-briefcase"></i> Atividades Funcionais Mais Indicadas</div>
+                <div class="inner-scroll" style="max-height:150px;">
+                    <div class="info-text">
+                        <h3><i class="fas fa-palette" style="color:#2563eb;margin-right:4px;"></i> Artes</h3>
+                        <p>A tríade <strong>Inovação (31)</strong> + <strong>Equilíbrio (28)</strong> + <strong>Percepção (17)</strong> constitui a base constitutiva ideal para criação artística de alto nível técnico: Inovação gera ruptura formal; Equilíbrio assegura harmonia compositiva e proporção; Percepção traduz fenômenos sensoriais sutis em formas expressivas. Não há outro conjunto de talentos mais diretamente alinhado ao exercício das artes visuais, musicais e arquitetônicas.</p>
+                    </div>
+                    <div class="info-text">
+                        <h3><i class="fas fa-drafting-compass" style="color:#2563eb;margin-right:4px;"></i> Projeto</h3>
+                        <p><strong>Inovação (31)</strong> combinada com <strong>Iniciativa (11)</strong> e <strong>Equilíbrio (28)</strong> sustenta o ciclo completo de projeto: conceber soluções inéditas (Inovação), estruturá-las com coerência proporcional (Equilíbrio) e dar o impulso inicial à execução (Iniciativa). Sensibilidade (9) aprimora a qualidade estética e funcional do resultado final. É a atividade de maior retorno energético para este perfil.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+    const ctx = document.getElementById('crtchart').getContext('2d');
+    const qiValues = [], labels = [], markerData = [];
+    const qiTarget = 145;
+    const mean = 100, sd = 15;
+
+    for (let i = 52; i <= 178; i++) {
+        labels.push(i);
+        const z = (i - mean) / sd;
+        const y = (1 / (sd * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * z * z);
+        qiValues.push(y * 1000);
+    }
+
+    const maxY = Math.max(...qiValues);
+    labels.forEach(l => markerData.push(l === qiTarget ? maxY * 0.97 : null));
+
+    const vertLinePlugin = {
+        id: 'vertLine',
+        afterDraw(chart) {
+            const { ctx, scales: { x, y } } = chart;
+            const xPos = x.getPixelForValue(qiTarget);
+            const yTop  = y.getPixelForValue(maxY * 1.02);
+            const yBot  = y.getPixelForValue(0);
+            ctx.save();
+            ctx.setLineDash([4, 3]);
+            ctx.strokeStyle = 'rgba(239,68,68,0.75)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(xPos, yTop);
+            ctx.lineTo(xPos, yBot);
+            ctx.stroke();
+            ctx.restore();
+        }
+    };
+
+    new Chart(ctx, {
+        type: 'line',
+        plugins: [vertLinePlugin],
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'Distribuição Normal de Qi (μ=100, σ=15)',
+                    data: qiValues,
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59,130,246,0.12)',
+                    fill: true,
+                    tension: 0.42,
+                    pointRadius: 0,
+                    borderWidth: 2
+                },
+                {
+                    label: 'Qi Leonardo da Vinci = 145 (+3,0σ)',
+                    data: markerData,
+                    borderColor: '#ef4444',
+                    backgroundColor: '#ef4444',
+                    pointRadius: labels.map(l => l === qiTarget ? 7 : 0),
+                    pointHoverRadius: 11,
+                    pointStyle: 'rectRot',
+                    showLine: false
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Curva de Qi Padronizada — Leonardo da Vinci: 145 (≈ +3,0σ acima da média)',
+                    color: '#334155',
+                    font: { size: 9.5, weight: '600' },
+                    padding: { bottom: 6 }
+                },
+                legend: {
+                    display: true,
+                    labels: { font: { size: 8.5 }, color: '#334155', boxWidth: 12 }
+                },
+                tooltip: {
+                    callbacks: {
+                        label(ctx) {
+                            if (ctx.datasetIndex === 1) return ' Qi Leonardo da Vinci = 145 (+3,0σ)';
+                            return ' Freq. Relativa: ' + ctx.parsed.y.toFixed(3);
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    title: { display: true, text: 'Pontuação de Qi', color: '#64748b', font: { size: 8.5 } },
+                    ticks: { color: '#64748b', font: { size: 7.5 }, maxTicksLimit: 12 }
+                },
+                y: {
+                    title: { display: true, text: 'Frequência Relativa (×10⁻³)', color: '#64748b', font: { size: 8.5 } },
+                    ticks: { color: '#64748b', font: { size: 7.5 } }
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
